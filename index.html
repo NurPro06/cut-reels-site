@@ -460,6 +460,17 @@
     }
     if (first) { msg.className = 'form-msg err'; msg.textContent = 'Проверьте поля, отмеченные красным.'; first.focus(); return; }
     const btn = form.querySelector('button');
+    // На статичном хостинге (GitHub Pages) бэкенда нет — отправляем заявку сообщением в WhatsApp
+    if (location.hostname.endsWith('github.io')) {
+      const counts = { '1': '1 ролик', '5': '5 роликов', '10': '10 роликов', other: 'пока не знаю' };
+      const text = ['Заявка с сайта CUT', 'Имя: ' + data.name.trim(), 'Телефон: ' + data.phone.trim(),
+        'Роликов: ' + (counts[data.reels_count] || data.reels_count),
+        data.video_link.trim() && 'Видео: ' + data.video_link.trim(),
+        data.comment.trim() && 'Комментарий: ' + data.comment.trim()].filter(Boolean).join('\n');
+      window.open('https://wa.me/996508081889?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      msg.className = 'form-msg ok'; msg.textContent = 'Открываю WhatsApp — нажмите «Отправить» в чате, и заявка придёт мне.';
+      return;
+    }
     btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Отправляю…';
     try {
       const res = await fetch('/api/zayavka/', {
