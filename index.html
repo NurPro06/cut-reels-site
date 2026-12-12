@@ -461,7 +461,7 @@
     if (first) { msg.className = 'form-msg err'; msg.textContent = 'Проверьте поля, отмеченные красным.'; first.focus(); return; }
     const btn = form.querySelector('button');
     // На статичном хостинге (GitHub Pages) бэкенда нет — отправляем заявку сообщением в WhatsApp
-    if (location.hostname.endsWith('github.io')) {
+    if (/(github\.io|vercel\.app)$/.test(location.hostname)) {
       const counts = { '1': '1 ролик', '5': '5 роликов', '10': '10 роликов', other: 'пока не знаю' };
       const text = ['Заявка с сайта CUT', 'Имя: ' + data.name.trim(), 'Телефон: ' + data.phone.trim(),
         'Роликов: ' + (counts[data.reels_count] || data.reels_count),
