@@ -5,181 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CUT — монтаж Reels и Shorts на заказ</title>
 <meta name="description" content="Монтаж вертикальных видео для Reels, TikTok и Shorts: динамичные субтитры, зумы, звук и инфографика. Пишите в WhatsApp.">
+<meta name="theme-color" content="#0b0708">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0a; --bg2:#141414; --line:rgba(255,255,255,.1); --text:#f5f5f0; --muted:#a3a39b;
-    --accent:#ff6a3d; --hot:#ffd23f; --wa:#25d366; --max:1160px;
+    --bg:#0b0708; --bg2:#150e10; --bg3:#1d1316; --line:rgba(255,255,255,.09); --text:#f7f2f3; --muted:#b4a7aa;
+    --accent:#ef3b5d; --accent2:#ff5c7a; --wine:#7a1830; --wa:#25d366; --max:1160px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Manrope,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  .disp{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.02}
-  section{padding:100px 0;position:relative}
-  h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;margin-bottom:16px}
+  .disp{font-family:"Inter Tight",Manrope,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:1}
+  section{padding:110px 0;position:relative}
+  h2{font-size:clamp(30px,4.6vw,56px);margin-bottom:18px;overflow-wrap:break-word}
   .lead{color:var(--muted);font-size:18px;max-width:600px}
-  .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--hot);animation:rec 1.4s infinite}
-  @keyframes rec{50%{opacity:.25}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 30px;border-radius:14px;font-weight:700;font-size:17px;transition:transform .2s,box-shadow .2s,background .2s}
-  .btn-main{background:var(--accent);color:#111;box-shadow:0 10px 40px rgba(255,106,61,.25)}
-  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(255,106,61,.4)}
-  .btn-ghost{border:1px solid var(--line)}
-  .btn-ghost:hover{background:var(--bg2)}
-  .btn svg{width:22px;height:22px}
-  :focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:12px;height:9px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .center{text-align:center}
+  .center .kicker{justify-content:center}
+  .center .lead{margin:0 auto}
+
+  /* кнопка-таблетка с кружком, как в референсе */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:6px 6px 6px 26px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+  .btn .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .25s}
+  .btn .ic svg{width:20px;height:20px}
+  .btn:hover .ic{transform:translateX(3px)}
+  .btn-main{background:var(--accent);color:#fff;box-shadow:0 12px 40px rgba(239,59,93,.35)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 54px rgba(239,59,93,.5)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.18);padding:6px 26px}
+  .btn-ghost:hover{border-color:var(--accent);background:rgba(239,59,93,.08)}
+  :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
   button,summary,select{cursor:pointer}
-  .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:28px;font-weight:700;color:var(--accent);border-bottom:1px solid transparent;transition:gap .2s,border-color .2s}
-  .more:hover{gap:12px;border-color:var(--accent)}
+  .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:30px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);border-bottom:1px solid transparent;transition:gap .2s,border-color .2s}
+  .more:hover{gap:12px;border-color:var(--accent2)}
   .more svg{width:18px;height:18px}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em}
-  .logo b{color:var(--accent)}
-  .nav ul{display:flex;gap:28px;list-style:none;color:var(--muted);font-size:15px}
+  /* шапка */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,7,8,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:23px;letter-spacing:-.01em}
+  .logo i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:3px solid currentColor}
+  .logo i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .nav ul{display:flex;gap:30px;list-style:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .nav ul a{transition:color .2s}
   .nav ul a:hover{color:var(--text)}
-  .nav .btn{padding:11px 18px;font-size:15px}
+  .nav .btn{min-height:44px;padding:4px 4px 4px 18px;font-size:13px;gap:10px}
+  .nav .btn .ic{width:34px;height:34px}
 
   /* hero */
-  .hero{padding:90px 0 80px;overflow:hidden;isolation:isolate}
-  .hero::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,61,.22),transparent 62%);pointer-events:none}
-  .hero::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);opacity:.5;pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-  .hero .wrap>*{min-width:0}
-  .hero h1{font-size:clamp(38px,6.2vw,80px);font-weight:800;margin-bottom:22px}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
+  .hero{padding:80px 0 0;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;inset:-20% -10% 30%;background:radial-gradient(60% 55% at 45% 30%,rgba(160,28,58,.55),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(239,59,93,.18),transparent 70%);pointer-events:none}
+  .hero .waves{position:absolute;z-index:-1;left:0;right:0;top:40px;width:100%;height:520px;opacity:.5;pointer-events:none}
+  .hero-top{display:grid;grid-template-columns:1.45fr .8fr;gap:56px;align-items:center}
+  .hero-top>*{min-width:0}
+  .hero h1{position:relative;font-size:clamp(38px,6.1vw,82px);margin-bottom:34px}
+  .hero h1 em{font-style:normal;color:var(--accent2)}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-r .lead{font-size:16.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
 
-  /* phone mock */
-  .phone{position:relative;width:min(300px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:36px;border:8px solid #1f1f1f;background:linear-gradient(160deg,#2a2a2a,#0f0f0f);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px var(--line)}
-  .phone .sub{position:absolute;left:0;right:0;top:58%;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:30px;text-transform:uppercase}
-  .phone .sub span{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--accent);color:#111}
-  .phone .sub span.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+  /* наклонённые иконки-стикеры */
+  .stk{position:absolute;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;pointer-events:none}
+  .stk svg{width:34px;height:34px}
+  .stk-red{background:linear-gradient(145deg,#ff5c7a,#e0284b);color:#fff;transform:rotate(-12deg)}
+  .stk-dark{background:linear-gradient(145deg,#2a1d21,#120b0d);color:#fff;border:1px solid var(--line);transform:rotate(14deg)}
+  .stk-white{background:#fff;color:#111;transform:rotate(-8deg)}
+  .stk-violet{background:linear-gradient(145deg,#a06bff,#6c3be6);color:#fff;transform:rotate(10deg)}
+  @keyframes bob{50%{translate:0 -8px}}
+  .hero h1 .stk-dark{right:2%;top:-34px}
+  .hero h1 .stk-red{right:16%;bottom:-6px;animation-delay:-2s}
+
+  /* полоса вертикальных кадров */
+  .strip{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:80px auto 0;max-width:1000px}
+  .strip::after{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:45%;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:2}
+  .frame{position:relative;aspect-ratio:3/4;border-radius:20px 20px 0 0;overflow:hidden;background:var(--g)}
+  .frame .person{position:absolute;left:50%;bottom:-6%;width:62%;aspect-ratio:1/1.25;transform:translateX(-50%);background:radial-gradient(circle at 50% 24%,var(--skin) 0 19%,transparent 19.5%),radial-gradient(ellipse 50% 44% at 50% 92%,var(--shirt) 0 99%,transparent 100%);filter:blur(var(--blur,0))}
+  .f1{--g:linear-gradient(160deg,#c2563a,#5a1d1d 70%);--skin:#e3a78a;--shirt:#f0d9d0;--blur:6px}
+  .f3{--g:linear-gradient(170deg,#2b86c8,#0f3a5c 80%);--skin:#9b6a4c;--shirt:#f5b21b}
+  .f2{--g:linear-gradient(165deg,#e11d2e,#6d0f1a 75%);--skin:#6b4330;--shirt:#f1e7c9}
+  .f2 .person{animation:punch 4.8s infinite}
+  @keyframes punch{0%,45%{transform:translateX(-50%) scale(1)}50%,95%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+  .frame .fmt{position:absolute;left:14px;top:14px;z-index:3;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.5);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .frame .fmt::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--accent2);vertical-align:1px;animation:rec 1.4s infinite}
+  @keyframes rec{50%{opacity:.25}}
+  .frame .sub{position:absolute;left:0;right:0;top:46%;z-index:3;text-align:center;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(18px,2.4vw,30px);text-transform:uppercase}
+  .frame .sub span{display:inline-block;padding:2px 12px;border-radius:8px;background:#fff;color:#111}
+  .frame .sub span.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
   @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-  .phone .face{animation:punch 4.8s infinite}
-  @keyframes punch{0%,45%{transform:translateX(-50%) scale(1)}50%,95%{transform:translateX(-50%) scale(1.14)}100%{transform:translateX(-50%) scale(1)}}
-  .phone .tag{position:absolute;left:14px;top:16px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.55);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
-  .phone .tag::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#ff3b3b;vertical-align:1px;animation:rec 1.4s infinite}
-  .phone .card-i{position:absolute;left:14px;right:14px;top:40%;padding:8px 10px;border-radius:10px;background:#fff;color:#111;font-size:12px;font-weight:700;display:flex;justify-content:space-between;opacity:0;transform:translateY(8px);animation:infog 4.8s infinite}
-  .phone .card-i b{color:var(--accent)}
+  .frame .card-i{position:absolute;left:16px;right:16px;top:24%;z-index:3;padding:8px 10px;border-radius:10px;background:#fff;color:#111;font-size:12px;font-weight:700;display:flex;justify-content:space-between;opacity:0;transform:translateY(8px);animation:infog 4.8s infinite}
+  .frame .card-i b{color:var(--accent)}
   @keyframes infog{0%,55%{opacity:0;transform:translateY(8px)}62%,90%{opacity:1;transform:none}100%{opacity:0}}
-  .phone .bar{position:absolute;left:14px;right:14px;bottom:18px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
-  .phone .bar i{position:absolute;inset:0;width:40%;background:var(--accent);animation:prog 6s linear infinite}
-  @keyframes prog{from{width:0}to{width:100%}}
-  .phone .ui{position:absolute;right:12px;bottom:70px;display:grid;gap:18px}
-  .phone .ui span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15)}
-  .phone .face{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3b3b3b,#1a1a1a)}
+  .strip .stk-white{left:calc(50% - 34px + 50px);top:-34px;z-index:4}
+  .strip .stk-violet{right:-20px;top:30%;z-index:4;animation-delay:-1.5s}
 
-  /* timeline strip */
-  .timeline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
-  .track{display:flex;gap:40px;white-space:nowrap;animation:marq 28s linear infinite;font-family:Unbounded,sans-serif;font-weight:600;font-size:20px;color:var(--muted)}
-  .track span::after{content:"";display:inline-block;width:8px;height:8px;margin-left:40px;vertical-align:middle;background:var(--accent);transform:rotate(45deg)}
+  /* бегущая строка */
+  .timeline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
+  .track{display:flex;gap:40px;white-space:nowrap;animation:marq 30s linear infinite;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:var(--muted)}
+  .track span::after{content:"";display:inline-block;width:8px;height:8px;margin-left:40px;vertical-align:middle;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
   .timeline:hover .track{animation-play-state:paused}
   @keyframes marq{to{transform:translateX(-50%)}}
 
-  /* services */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
-  .card{padding:30px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);transition:border-color .2s,transform .2s}
-  .card:hover{border-color:rgba(255,106,61,.5);transform:translateY(-3px)}
-  .card .n{font-family:Unbounded,sans-serif;font-size:13px;color:var(--accent);margin-bottom:14px}
-  .card h3{font-size:21px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15.5px}
+  /* бордовое свечение в блоках, как в референсе */
+  #services,#works,#prices{isolation:isolate}
+  #services::before,#works::before,#prices::before{content:"";position:absolute;z-index:-1;top:-60px;width:760px;height:560px;background:radial-gradient(closest-side,rgba(122,24,48,.42),transparent);pointer-events:none}
+  #services::before,#prices::before{right:-200px}
+  #works::before{left:-220px}
+  main{overflow-x:clip}
 
-  /* portfolio */
-  .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
-  .reel{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--g,linear-gradient(170deg,#2a1d18,#0f0f0f));transition:transform .25s,border-color .25s}
-  .reel:hover{transform:translateY(-4px);border-color:rgba(255,106,61,.5)}
-  .reel .fmt{position:absolute;left:12px;top:12px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.55);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
-  .reel .w{position:absolute;left:0;right:0;top:56%;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(14px,1.7vw,20px);text-transform:uppercase}
-  .reel .w span{padding:2px 8px;border-radius:6px;background:var(--accent);color:#111}
-  .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-  .reel .cap b{display:block;font-size:15px}
-  .reel .cap small{color:var(--muted);font-size:13px}
+  /* заявление */
+  .statement{overflow:hidden;isolation:isolate}
+  .statement::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(122,24,48,.5),transparent);pointer-events:none}
+  .statement h2{max-width:900px;margin:0 auto;font-size:clamp(24px,3.2vw,40px);line-height:1.15}
+  .statement h2 em{font-style:normal;color:var(--accent2)}
 
-  /* before / after */
-  .ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
-  .ba>div{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
-  .ba .after{border-color:rgba(255,106,61,.55);background:linear-gradient(160deg,rgba(255,106,61,.12),var(--bg2) 55%)}
-  .ba h3{font-family:Unbounded,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;color:var(--muted)}
-  .ba .after h3{color:var(--accent)}
-  .ba ul{list-style:none;display:grid;gap:12px}
+  /* услуги — список с номерами */
+  .svc{margin-top:50px;border-top:1px solid var(--line)}
+  .svc-row{display:grid;grid-template-columns:80px 1fr 1.1fr;gap:24px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line);transition:background .25s}
+  .svc-row:hover{background:linear-gradient(90deg,rgba(239,59,93,.07),transparent 70%)}
+  .svc-row .n{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:14px;color:var(--muted);padding-top:6px}
+  .svc-row h3{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);text-transform:uppercase;letter-spacing:-.01em}
+  .svc-row p{color:var(--muted);font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tags span{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* было → стало */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+  .ba>div{padding:34px;border-radius:22px;border:1px solid var(--line);background:var(--bg2)}
+  .ba .after{border-color:rgba(239,59,93,.5);background:radial-gradient(120% 90% at 0% 0%,rgba(239,59,93,.16),var(--bg2) 60%)}
+  .ba h3{font-family:"Inter Tight",sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;color:var(--muted)}
+  .ba .after h3{color:var(--accent2)}
+  .ba ul{list-style:none;display:grid;gap:13px}
   .ba li{position:relative;padding-left:30px;font-size:16px}
   .ba li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.08)}
   .ba .before li{color:var(--muted)}
   .ba .before li::after{content:"";position:absolute;left:5px;top:12px;width:8px;height:2px;background:#f87171}
   .ba .after li::before{background:var(--accent)}
-  .ba .after li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)}
-  @media (max-width:700px){.ba{grid-template-columns:1fr}}
+  .ba .after li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
-  .step{padding:28px;border-top:3px solid var(--accent);background:var(--bg2);border-radius:0 0 18px 18px}
-  .step .t{font-family:Unbounded,sans-serif;font-size:30px;color:var(--accent);margin-bottom:10px}
-  .step h3{font-size:19px;margin-bottom:6px}
+  /* форматы — «разбросанные» карточки */
+  .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;align-items:start}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--g,linear-gradient(170deg,#3a1720,#0f0a0b));box-shadow:0 30px 60px rgba(0,0,0,.4);transition:transform .3s,border-color .3s}
+  .reel:nth-child(2n){margin-top:56px}
+  .reel:hover{transform:translateY(-6px);border-color:rgba(239,59,93,.6)}
+  .reel .fmt{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .reel .w{position:absolute;left:0;right:0;top:52%;text-align:center;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(14px,1.7vw,21px);text-transform:uppercase}
+  .reel .w span{padding:2px 9px;border-radius:6px;background:#fff;color:#111}
+  .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+  .reel .cap b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .reel .cap small{color:var(--muted);font-size:13px}
+
+  /* шаги */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+  .step{position:relative;padding:30px 26px;border-radius:20px;background:linear-gradient(180deg,var(--bg3),var(--bg2));border:1px solid var(--line)}
+  .step .t{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:44px;line-height:1;margin-bottom:18px}
+  .step .t sup{font-size:22px;color:var(--accent2);vertical-align:top}
+  .step h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
   .step p{color:var(--muted);font-size:15px}
 
-  .owner{margin-top:26px;padding:16px 20px;border:1px dashed rgba(250,204,21,.5);background:rgba(250,204,21,.06);border-radius:14px;color:#f5df8a;font-size:14px}
-
-  /* prices */
-  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;align-items:stretch}
-  .price{position:relative;display:flex;flex-direction:column;padding:32px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
-  .price.hit{border-color:var(--accent);box-shadow:0 20px 60px rgba(255,106,61,.18)}
-  .price .badge{position:absolute;top:-13px;left:32px;padding:5px 12px;border-radius:999px;background:var(--accent);color:#111;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-  .price h3{font-size:20px;margin-bottom:14px}
-  .price .sum{font-family:Unbounded,sans-serif;font-size:32px;font-weight:800;color:var(--accent)}
-  .price .per{color:var(--muted);margin:4px 0 20px}
-  .price ul{list-style:none;display:grid;gap:10px;margin-bottom:26px;flex:1}
+  /* цены */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch}
+  .price{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:24px;background:var(--bg2);border:1px solid var(--line)}
+  .price.hit{border-color:rgba(239,59,93,.7);background:radial-gradient(120% 80% at 50% 0%,rgba(239,59,93,.2),var(--bg2) 65%);box-shadow:0 24px 70px rgba(239,59,93,.18)}
+  .price .badge{position:absolute;top:-13px;left:34px;padding:5px 13px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+  .price h3{font-family:"Inter Tight",sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--muted)}
+  .price .sum{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .price .per{color:var(--muted);margin:4px 0 22px}
+  .price ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;flex:1}
   .price li{padding-left:26px;position:relative;font-size:15.5px}
-  .price li::before{content:"";position:absolute;left:5px;top:5px;width:6px;height:11px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-  .price .btn{width:100%}
-  .pnote{margin-top:22px;color:var(--muted);font-size:15px}
-  @media (max-width:900px){.prices{grid-template-columns:1fr}}
+  .price li::before{content:"";position:absolute;left:5px;top:5px;width:6px;height:11px;border:solid var(--accent2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .price .btn{width:100%;justify-content:space-between}
+  .price .btn-ghost{justify-content:center}
+  .pnote{margin-top:24px;color:var(--muted);font-size:15px}
 
-  /* faq */
-  .faq{max-width:800px;margin-top:40px}
+  /* вопросы */
+  .faq{max-width:820px;margin-top:44px;border-top:1px solid var(--line)}
   details{border-bottom:1px solid var(--line);padding:12px 0}
-  summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px;padding:6px 0;transition:color .2s}
-  summary:hover{color:var(--accent)}
-  details p{padding-bottom:10px}
+  summary{list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:52px;padding:6px 0;transition:color .2s}
+  summary:hover{color:var(--accent2)}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--accent);font-size:26px;line-height:1;transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--muted);margin-top:12px}
+  summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--accent2);font-size:22px;line-height:1;transition:transform .2s,background .2s}
+  details[open] summary::after{transform:rotate(45deg);background:rgba(239,59,93,.12)}
+  details p{color:var(--muted);margin-top:10px;padding-bottom:10px}
 
-  .lead-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin-top:36px;padding:32px;border-radius:24px;background:var(--bg2);border:1px solid var(--line)}
-  .lead-form label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+  /* заявка */
+  #zayavka{isolation:isolate}
+  #zayavka::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:420px;background:radial-gradient(50% 70% at 30% 0%,rgba(122,24,48,.55),transparent 75%);pointer-events:none}
+  .form-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+  .form-grid>*{min-width:0}
+  .contact-list{list-style:none;display:grid;gap:22px;margin-top:34px}
+  .contact-list li{display:flex;gap:14px;align-items:center}
+  .contact-list .ci{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bg3);border:1px solid var(--line)}
+  .contact-list .ci svg{width:20px;height:20px}
+  .contact-list small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .lead-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:32px;border-radius:24px;background:rgba(40,26,30,.65);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .lead-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .lead-form .full{grid-column:1/-1}
-  .lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s}
-  .lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:var(--accent)}
+  .lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s}
+  .lead-form select option{background:#1d1316}
+  .lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.08)}
   .lead-form [aria-invalid="true"]{border-color:#f87171}
-  .lead-form .err-t{font-size:13px;color:#f87171;min-height:0}
-  .lead-form textarea{min-height:96px;resize:vertical}
-  .lead-form button{justify-self:start;border:0;cursor:pointer}
+  .lead-form .err-t{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#f87171}
+  .lead-form textarea{min-height:100px;resize:vertical}
+  .lead-form button{justify-self:start;border:0;cursor:pointer;font-family:inherit}
   .lead-form button[disabled]{opacity:.6;cursor:wait}
   .form-msg{grid-column:1/-1;font-size:15px;min-height:1.4em}
   .form-msg.ok{color:#4ade80}
   .form-msg.err{color:#f87171}
-  @media (max-width:560px){.lead-form{grid-template-columns:1fr;padding:22px}}
 
-  .final{text-align:center}
-  .final .box{padding:80px 28px;border-radius:30px;background:var(--accent);color:#111}
-  .final h2{max-width:760px;margin:0 auto 14px}
-  .final p{max-width:560px;margin:0 auto 32px;font-size:18px;color:#2b2b2b}
-  .final .btn{background:#111;color:var(--accent)}
-  .final .btn:hover{transform:translateY(-2px)}
+  /* финальный призыв */
+  .final{text-align:center;padding-top:40px}
+  .final .box{position:relative;overflow:hidden;isolation:isolate;padding:90px 28px;border-radius:30px;background:#140c0e;border:1px solid var(--line)}
+  .final .box::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(60% 90% at 50% 0%,rgba(239,59,93,.45),transparent 70%)}
+  .final h2{max-width:780px;margin:0 auto 16px}
+  .final p{max-width:560px;margin:0 auto 34px;font-size:18px;color:var(--muted)}
 
-  footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  footer a{display:inline-flex;align-items:center;min-height:44px}
-  footer a:hover{color:var(--text)}
-  .logo{display:inline-flex;align-items:center;min-height:44px}
+  /* подвал с огромным названием */
+  footer{position:relative;overflow:hidden;isolation:isolate;padding:70px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-200px;width:1100px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(239,59,93,.4),transparent);pointer-events:none}
+  .f-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .f-top small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .f-top .big{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,28px);color:var(--text);text-transform:uppercase}
+  .f-links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .f-links a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
+  .f-links a:hover{color:var(--text)}
+  .f-mid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .f-mid b{color:var(--accent2);font-weight:700}
+  .wordmark{display:block;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(120px,27vw,360px);line-height:.78;letter-spacing:-.05em;text-align:center;color:#fff;margin-top:10px;user-select:none}
+
   .float{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45)}
   .float svg{width:30px;height:30px}
 
@@ -188,28 +245,46 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 
   @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr}
-    .grid{grid-template-columns:1fr}
+    .hero-top,.form-grid{grid-template-columns:1fr;gap:36px}
+    .svc-row{grid-template-columns:50px 1fr;gap:10px 18px}
+    .svc-row>div:last-child{grid-column:2}
     .reels,.steps{grid-template-columns:1fr 1fr}
+    .ba,.prices{grid-template-columns:1fr}
     .nav ul{display:none}
-    section{padding:72px 0}
+    section{padding:80px 0}
+    .strip{margin-top:56px}
   }
   @media (max-width:560px){
     .wrap{padding:0 18px}
-    .hero{padding:56px 0 64px}
-    .hero h1{font-size:clamp(24px,8vw,44px);overflow-wrap:break-word}
+    .hero{padding:50px 0 0}
+    .hero h1{font-size:clamp(28px,9vw,44px)}
+    .hero h1 .stk{width:48px;height:48px;border-radius:14px}
+    .hero h1 .stk svg{width:24px;height:24px}
+    .hero h1 .stk-dark{top:-40px;right:0}
+    .hero h1 .stk-red{display:none}
     .kicker{font-size:11px;letter-spacing:.1em}
-    .btn{width:100%}
-    .nav .btn{width:auto}
+    .hero .btn,.lead-form .btn,.final .btn{width:100%;justify-content:space-between}
+    .btn-ghost{width:100%}
+    .strip{gap:8px;margin-left:-6px;margin-right:-6px}
+    .frame{border-radius:14px 14px 0 0}
+    .frame .fmt{left:8px;top:8px;font-size:9px;padding:4px 7px}
+    .frame .card-i{left:8px;right:8px;font-size:10px;padding:6px}
+    .strip .stk{width:46px;height:46px;border-radius:14px}
+    .strip .stk svg{width:22px;height:22px}
+    .strip .stk-white{left:calc(50% + 10px);top:-24px}
+    .strip .stk-violet{display:none}
+    .reels{gap:12px}
+    .reel:nth-child(2n){margin-top:30px}
+    .reel .w{top:40%;font-size:13px}
+    .reel .cap{padding:30px 10px 10px}
+    .reel .cap b{font-size:11px}
+    .reel .cap small{font-size:12px}
     .steps{grid-template-columns:1fr}
     .lead{font-size:16px}
-    .logo{font-size:19px}
-    footer{padding-bottom:100px}
-    .reels{gap:12px}
-    .reel .w{top:36%;font-size:13px}
-    .reel .cap{padding:30px 10px 10px}
-    .reel .cap b{font-size:14px}
-    .reel .cap small{font-size:12px}
+    .lead-form{grid-template-columns:1fr;padding:22px}
+    .logo{font-size:20px}
+    .final .box{padding:60px 20px}
+    footer{padding-bottom:90px}
   }
 </style>
 </head>
@@ -217,44 +292,59 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo">CUT<b>.</b></a>
+    <a href="#top" class="logo" aria-label="CUT — на главную"><i></i>CUT</a>
     <ul>
-      <li><a href="#services">Что делаю</a></li>
+      <li><a href="#services">Услуги</a></li>
       <li><a href="#works">Форматы</a></li>
       <li><a href="#how">Как работаем</a></li>
       <li><a href="#prices">Цены</a></li>
-      <li><a href="#faq">Вопросы</a></li>
-      <li><a href="#zayavka">Заявка</a></li>
+      <li><a href="#zayavka">Контакты</a></li>
     </ul>
-    <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Заказать</a>
+    <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Заказать <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
+    <svg class="waves" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 330C240 250 420 120 720 170s520 190 720 90" stroke="url(#wg)" stroke-width="1.5"/>
+      <path d="M0 360C260 280 460 150 740 200s500 170 700 80" stroke="url(#wg)" stroke-width="1"/>
+      <path d="M0 390C280 310 480 190 760 230s480 150 680 70" stroke="url(#wg)" stroke-width=".8"/>
+      <defs><linearGradient id="wg" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ff9fb1" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    </svg>
+    <div class="wrap hero-top">
       <div>
         <div class="kicker">Монтаж Reels • TikTok • Shorts</div>
-        <h1 class="disp">Монтирую Reels, которые <em>приводят клиентов</em></h1>
-        <p class="lead">Превращаю ваше сырое видео с телефона в динамичный ролик: без пауз и дублей, с субтитрами по словам, зумами, звуками и инфографикой.</p>
+        <h1 class="disp">Монтирую Reels, которые <em>приводят клиентов</em>
+          <span class="stk stk-dark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>
+          <span class="stk stk-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
+        </h1>
         <div class="actions">
           <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
-            Обсудить ролик в WhatsApp
+            Обсудить ролик
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg></span>
           </a>
           <a class="btn btn-ghost" href="#before-after">Что меняет монтаж</a>
         </div>
+      </div>
+      <div class="hero-r">
+        <p class="lead">Превращаю ваше сырое видео с телефона в динамичный ролик: без пауз и дублей, с субтитрами по словам, зумами, звуками и инфографикой.</p>
         <div class="chips"><span class="chip">Субтитры по словам</span><span class="chip">Зумы и панчи</span><span class="chip">Звук и музыка</span><span class="chip">Инфографика</span></div>
       </div>
-      <div class="reveal" aria-hidden="true">
-        <div class="phone">
-          <div class="tag">Reels</div>
-          <div class="face"></div>
+    </div>
+
+    <div class="wrap">
+      <div class="strip reveal" aria-hidden="true">
+        <div class="frame f1"><span class="fmt">Сырое видео</span><div class="person"></div></div>
+        <div class="frame f2">
+          <span class="fmt">Reels</span>
+          <div class="person"></div>
           <div class="card-i"><span>Совет №1</span><b>Свет</b></div>
           <div class="sub"><span id="subWord">Смотри</span></div>
-          <div class="ui"><span></span><span></span><span></span></div>
-          <div class="bar"><i></i></div>
         </div>
+        <div class="frame f3"><span class="fmt">Shorts</span><div class="person"></div></div>
+        <span class="stk stk-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>
+        <span class="stk stk-violet"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3v12.5a3 3 0 1 1-2-2.83V7.2l-8 1.6v8.7a3 3 0 1 1-2-2.83V5.5L20 3Z"/></svg></span>
       </div>
     </div>
   </section>
@@ -266,20 +356,29 @@
     </div>
   </div>
 
+  <section class="statement center">
+    <div class="wrap">
+      <div class="kicker reveal">О монтаже</div>
+      <h2 class="disp reveal">Хороший Reels держится не на эффектах, а на <em>ритме</em>: зритель должен понять, зачем смотреть дальше, уже в первую секунду</h2>
+    </div>
+  </section>
+
   <section id="services">
     <div class="wrap">
+      <div class="kicker reveal">Услуги</div>
       <h2 class="disp reveal">Что я делаю</h2>
       <p class="lead reveal">Вы снимаете на телефон, всё остальное беру на себя.</p>
-      <div class="grid">
-        <div class="card reveal"><div class="n">01</div><h3>Talking-head ролики</h3><p>Видео, где вы говорите в камеру: экспертный контент, советы, личный бренд.</p></div>
-        <div class="card reveal"><div class="n">02</div><h3>Рекламные креативы</h3><p>Короткие видео для таргета: оффер, боль клиента, кейс. Монтаж под рекламу в Instagram.</p></div>
-        <div class="card reveal"><div class="n">03</div><h3>Нарезки из длинных видео</h3><p>Делаю серию Shorts и Reels из подкастов, эфиров и YouTube-роликов.</p></div>
+      <div class="svc">
+        <div class="svc-row reveal"><div class="n">(01)</div><h3>Talking-head ролики</h3><div><p>Видео, где вы говорите в камеру: экспертный контент, советы, личный бренд.</p><div class="tags"><span>Reels</span><span>Субтитры</span><span>Личный бренд</span></div></div></div>
+        <div class="svc-row reveal"><div class="n">(02)</div><h3>Рекламные креативы</h3><div><p>Короткие видео для таргета: оффер, боль клиента, кейс. Монтаж под рекламу в Instagram.</p><div class="tags"><span>Таргет</span><span>Instagram</span><span>Оффер</span></div></div></div>
+        <div class="svc-row reveal"><div class="n">(03)</div><h3>Нарезки из длинных видео</h3><div><p>Делаю серию Shorts и Reels из подкастов, эфиров и YouTube-роликов.</p><div class="tags"><span>Shorts</span><span>Подкасты</span><span>Эфиры</span></div></div></div>
       </div>
     </div>
   </section>
 
   <section id="before-after">
     <div class="wrap">
+      <div class="kicker reveal">Результат</div>
       <h2 class="disp reveal">Было → Стало</h2>
       <p class="lead reveal">Что происходит с вашим видео после монтажа.</p>
       <div class="ba">
@@ -297,14 +396,15 @@
 
   <section id="works">
     <div class="wrap">
+      <div class="kicker reveal">Форматы</div>
       <h2 class="disp reveal">Форматы роликов</h2>
       <p class="lead reveal">С какими видео я работаю и как они выглядят после монтажа.</p>
       <!-- Для владельца: когда появятся свои ролики, замените карточки ниже на реальные работы. -->
       <div class="reels">
-        <div class="reel reveal" style="--g:linear-gradient(170deg,#3a2117,#0f0f0f)"><span class="fmt">Talking-head</span><div class="w"><span>Совет</span></div><div class="cap"><b>Эксперт в кадре</b><small>Советы, личный бренд</small></div></div>
-        <div class="reel reveal" style="--g:linear-gradient(170deg,#3a3417,#0f0f0f)"><span class="fmt">Реклама</span><div class="w"><span>Скидка</span></div><div class="cap"><b>Креатив для таргета</b><small>Оффер, боль, кейс</small></div></div>
-        <div class="reel reveal" style="--g:linear-gradient(170deg,#17283a,#0f0f0f)"><span class="fmt">Нарезка</span><div class="w"><span>Главное</span></div><div class="cap"><b>Из подкаста или эфира</b><small>Серия коротких клипов</small></div></div>
-        <div class="reel reveal" style="--g:linear-gradient(170deg,#2a173a,#0f0f0f)"><span class="fmt">Обложка</span><div class="w"><span>Новое</span></div><div class="cap"><b>Обложки для Reels</b><small>Единый стиль ленты</small></div></div>
+        <div class="reel reveal" style="--g:linear-gradient(170deg,#8a2a1c,#1a0c0c 75%)"><span class="fmt">Talking-head</span><div class="w"><span>Совет</span></div><div class="cap"><b>Эксперт в кадре</b><small>Советы, личный бренд</small></div></div>
+        <div class="reel reveal" style="--g:linear-gradient(170deg,#9c1630,#1a0a0e 75%)"><span class="fmt">Реклама</span><div class="w"><span>Скидка</span></div><div class="cap"><b>Креатив для таргета</b><small>Оффер, боль, кейс</small></div></div>
+        <div class="reel reveal" style="--g:linear-gradient(170deg,#1d4a72,#0b0d14 75%)"><span class="fmt">Нарезка</span><div class="w"><span>Главное</span></div><div class="cap"><b>Из подкаста или эфира</b><small>Серия коротких клипов</small></div></div>
+        <div class="reel reveal" style="--g:linear-gradient(170deg,#5a2a8a,#100a16 75%)"><span class="fmt">Обложка</span><div class="w"><span>Новое</span></div><div class="cap"><b>Обложки для Reels</b><small>Единый стиль ленты</small></div></div>
       </div>
       <a class="more reveal" href="#prices">Посмотреть цены <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -312,12 +412,13 @@
 
   <section id="how">
     <div class="wrap">
+      <div class="kicker reveal">Процесс</div>
       <h2 class="disp reveal">Как работаем</h2>
       <div class="steps">
-        <div class="step reveal"><div class="t">1</div><h3>Пишете в WhatsApp</h3><p>Рассказываете, какой ролик нужен и для чего.</p></div>
-        <div class="step reveal"><div class="t">2</div><h3>Присылаете видео</h3><p>Сырые файлы с телефона, можно с дублями и паузами.</p></div>
-        <div class="step reveal"><div class="t">3</div><h3>Я монтирую</h3><p>Чищу, добавляю субтитры, зумы, звук и графику.</p></div>
-        <div class="step reveal"><div class="t">4</div><h3>Правки и готово</h3><p>Вносим правки, и вы получаете файл для публикации.</p></div>
+        <div class="step reveal"><div class="t">01<sup>•</sup></div><h3>Пишете в WhatsApp</h3><p>Рассказываете, какой ролик нужен и для чего.</p></div>
+        <div class="step reveal"><div class="t">02<sup>•</sup></div><h3>Присылаете видео</h3><p>Сырые файлы с телефона, можно с дублями и паузами.</p></div>
+        <div class="step reveal"><div class="t">03<sup>•</sup></div><h3>Я монтирую</h3><p>Чищу, добавляю субтитры, зумы, звук и графику.</p></div>
+        <div class="step reveal"><div class="t">04<sup>•</sup></div><h3>Правки и готово</h3><p>Вносим правки, и вы получаете файл для публикации.</p></div>
       </div>
       <a class="more reveal" href="#zayavka">Оставить заявку за минуту <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -325,7 +426,8 @@
 
   <section id="prices">
     <div class="wrap">
-      <h2 class="disp reveal">Цены</h2>
+      <div class="kicker reveal">Цены</div>
+      <h2 class="disp reveal">Пакеты монтажа</h2>
       <p class="lead reveal">Выберите пакет или напишите, и я соберу предложение под вашу задачу.</p>
       <div class="prices">
         <div class="price reveal">
@@ -341,7 +443,7 @@
           <div class="sum">от 4 500 сом</div>
           <p class="per">5 роликов • 900 сом за ролик</p>
           <ul><li>Всё из пакета «Старт»</li><li>Зумы и инфографика</li><li>Единый стиль для серии</li></ul>
-          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F%C2%BB" target="_blank" rel="noopener">Выбрать</a>
+          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F%C2%BB" target="_blank" rel="noopener">Выбрать <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
         </div>
         <div class="price reveal">
           <h3>Контент-месяц</h3>
@@ -357,6 +459,7 @@
 
   <section id="faq">
     <div class="wrap">
+      <div class="kicker reveal">FAQ</div>
       <h2 class="disp reveal">Вопросы</h2>
       <div class="faq">
         <details class="reveal"><summary>Сколько стоит монтаж одного ролика?</summary><p>Зависит от длины и сложности. Напишите в WhatsApp, и я назову цену под вашу задачу.</p></details>
@@ -368,9 +471,16 @@
   </section>
 
   <section id="zayavka">
-    <div class="wrap">
-      <h2 class="disp reveal">Оставить заявку</h2>
-      <p class="lead reveal">Заполните форму — я свяжусь с вами в WhatsApp и назову цену.</p>
+    <div class="wrap form-grid">
+      <div>
+        <div class="kicker reveal">Заявка</div>
+        <h2 class="disp reveal">Есть видео для монтажа?</h2>
+        <p class="lead reveal">Заполните форму — я свяжусь с вами в WhatsApp и назову цену.</p>
+        <ul class="contact-list reveal">
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg></span><div><small>WhatsApp</small><a href="https://wa.me/996508081889" target="_blank" rel="noopener">+996 508 081 889</a></div></li>
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Город</small>Бишкек, работаю удалённо</div></li>
+        </ul>
+      </div>
       <form class="lead-form reveal" id="leadForm" novalidate>
         <label>Имя
           <input name="name" required maxlength="100" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="err-name">
@@ -394,7 +504,7 @@
         <label class="full">Комментарий
           <textarea name="comment" maxlength="1000" placeholder="Для чего ролик, какие пожелания по стилю"></textarea>
         </label>
-        <button class="btn btn-main" type="submit">Отправить заявку</button>
+        <button class="btn btn-main" type="submit">Отправить заявку <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></button>
         <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -403,9 +513,10 @@
   <section class="final">
     <div class="wrap">
       <div class="box reveal">
+        <div class="kicker" style="justify-content:center">Готовы начать?</div>
         <h2 class="disp">Пришлите видео — сделаю из него Reels</h2>
         <p>Напишите в WhatsApp: обсудим задачу и сроки.</p>
-        <a class="btn" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Написать в WhatsApp <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -413,8 +524,12 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 CUT. Монтаж Reels • Бишкек</span>
-    <a href="https://wa.me/996508081889" target="_blank" rel="noopener">WhatsApp: +996 508 081 889</a>
+    <div class="f-top">
+      <div><small>Связаться</small><a class="big" href="https://wa.me/996508081889" target="_blank" rel="noopener">+996 508 081 889</a></div>
+      <nav class="f-links" aria-label="Разделы"><a href="#services">Услуги</a><a href="#works">Форматы</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a><a href="#zayavka">Заявка</a></nav>
+    </div>
+    <div class="f-mid"><span>© 2026 <b>CUT</b>. Монтаж Reels • Бишкек</span><span>Reels • TikTok • Shorts</span></div>
+    <span class="wordmark" aria-hidden="true">CUT</span>
   </div>
 </footer>
 
@@ -426,7 +541,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Живые субтитры в макете телефона: слова сменяются, как в настоящем Reels
+  // Живые субтитры в центральном кадре: слова сменяются, как в настоящем Reels
   const word = document.getElementById('subWord');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const words = ['Смотри', 'до', 'конца', 'это', 'работает'];
@@ -460,7 +575,7 @@
     }
     if (first) { msg.className = 'form-msg err'; msg.textContent = 'Проверьте поля, отмеченные красным.'; first.focus(); return; }
     const btn = form.querySelector('button');
-    // На статичном хостинге (GitHub Pages) бэкенда нет — отправляем заявку сообщением в WhatsApp
+    // На статичном хостинге (GitHub Pages, Vercel) бэкенда нет — отправляем заявку сообщением в WhatsApp
     if (/(github\.io|vercel\.app)$/.test(location.hostname)) {
       const counts = { '1': '1 ролик', '5': '5 роликов', '10': '10 роликов', other: 'пока не знаю' };
       const text = ['Заявка с сайта CUT', 'Имя: ' + data.name.trim(), 'Телефон: ' + data.phone.trim(),
