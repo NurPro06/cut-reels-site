@@ -9,12 +9,16 @@ from django.views.decorators.http import require_POST
 from .models import Lead
 from .telegram import send_lead_async
 
-PHONE_RE = re.compile(r"\+?[\d\s\-()]{9,20}")
+PHONE_RE = re.compile(r"(?:\+?996|0)?([0-9]{9})")
 
 
-def is_phone(phone):
-    """Те же правила, что в форме: только номер, от 9 до 15 цифр."""
-    return bool(PHONE_RE.fullmatch(phone)) and 9 <= len(re.sub(r"\D", "", phone)) <= 15
+def clean_phone(phone):
+    """Приводит номер к виду +996 700 123 456. Если номер не из Кыргызстана — None."""
+    match = PHONE_RE.fullmatch(re.sub(r"[\s\-()]", "", phone))
+    if not match:
+        return None
+    d = match.group(1)
+    return f"+996 {d[:3]} {d[3:6]} {d[6:]}"
 
 
 def text(data, key, limit):
@@ -38,15 +42,15 @@ def create_lead(request):
         return JsonResponse({"error": "Неверный формат данных"}, status=400)
 
     name = text(data, "name", 100)
-    phone = text(data, "phone", 30)
+    phone = clean_phone(text(data, "phone", 30))
     reels = text(data, "reels_count", 10)
     video_link = text(data, "video_link", 300)
     comment = text(data, "comment", 1000)
 
     if not name:
         return JsonResponse({"error": "Укажите имя"}, status=400)
-    if not is_phone(phone):
-        return JsonResponse({"error": "Проверьте номер телефона"}, status=400)
+    if not phone:
+        return JsonResponse({"error": "Номер должен начинаться с +996, дальше 9 цифр"}, status=400)
     if reels not in dict(Lead.REELS_CHOICES):
         reels = "other"
 

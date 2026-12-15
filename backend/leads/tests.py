@@ -21,7 +21,8 @@ class CreateLeadTests(TestCase):
 
     def test_bad_requests_are_rejected(self, notify):
         cases = ["", "[]", "null", '"текст"', {}, {**self.good, "name": "  "}, {**self.good, "name": None}]
-        phones = ["", "абвгд", "позвоните 123456789", "-------", "12345", "1" * 30, None]
+        phones = ["", "абвгд", "позвоните 123456789", "-------", "12345", "1" * 30, None,
+                  "+7 701 123 45 67", "+996", "+996 700 12", "+996 700 123 4567"]
         for case in cases + [{**self.good, "phone": p} for p in phones]:
             with self.subTest(case=case):
                 self.assertEqual(self.send(case).status_code, 400)
@@ -29,9 +30,10 @@ class CreateLeadTests(TestCase):
         notify.assert_not_called()
 
     def test_phone_formats(self, notify):
-        for phone in ["0700 00-00-00", "(0700) 000000", "+996700000000"]:
+        for phone in ["0700 12-34-56", "(0700) 123456", "+996700123456", "996700123456", "700123456"]:
             with self.subTest(phone=phone):
                 self.assertEqual(self.send({**self.good, "phone": phone}).status_code, 201)
+                self.assertEqual(Lead.objects.latest("id").phone, "+996 700 123 456")
 
     def test_get_is_not_allowed(self, notify):
         self.assertEqual(self.client.get("/api/zayavka/").status_code, 405)

@@ -515,7 +515,7 @@
           <span class="err-t" id="err-name"></span>
         </label>
         <label>Телефон / WhatsApp
-          <input name="phone" required maxlength="30" type="tel" autocomplete="tel" placeholder="+996 ___ ___ ___" aria-describedby="err-phone">
+          <input name="phone" required maxlength="30" type="tel" autocomplete="tel" value="+996 " placeholder="+996 ___ ___ ___" aria-describedby="err-phone">
           <span class="err-t" id="err-phone"></span>
         </label>
         <label class="full">Комментарий
@@ -591,12 +591,41 @@
   const form = document.getElementById('leadForm');
   const msg = document.getElementById('formMsg');
   const getCookie = n => (document.cookie.split('; ').find(c => c.startsWith(n + '=')) || '').split('=')[1] || '';
+  // Телефон: +996 всегда на месте, после него 9 любых цифр
+  const phone = form.elements.phone;
+  const formatPhone = local => '+996 ' + local.replace(/(\d{3})(?=\d)/g, '$1 ');
+  let local = '';
+  // Возвращает цифры после +996 или null, если это номер другой страны
+  const localDigits = value => {
+    let rest = value.replace(/^\s*\+\s*996/, '');
+    if (/\+\s*(?!\s*996)\d/.test(rest)) return null;
+    let d = rest.replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('996')) d = d.slice(3); // вставили 996700123456
+    return d.replace(/^0+/, '');                                // вставили 0700123456
+  };
+  phone.addEventListener('input', e => {
+    const raw = phone.value, kind = e.inputType || '';
+    const typed = /^insert(Composition)?Text$/.test(kind) && (e.data || '').length < 2;
+    const before = raw.slice(0, phone.selectionStart).replace(/\D/g, '').length;
+    let d = localDigits(raw);
+    if (kind.startsWith('delete') && !raw.startsWith('+996')) d = raw.trim() ? local : ''; // префикс стереть нельзя
+    if (typed && (d === null || d.length > 9)) d = local;                                    // лишняя цифра или ввод внутри +996
+    if (d === null || d.length > 9) return;                                                // чужой номер: покажем ошибку при отправке
+    local = d;
+    phone.value = formatPhone(d);
+    let pos = phone.value.length;
+    if (raw.startsWith('+996') && before < raw.replace(/\D/g, '').length) {
+      pos = 0;
+      for (let n = 0; n < Math.max(before, 3); pos++) if (/\d/.test(phone.value[pos])) n++;
+      pos = Math.max(pos, 5);
+    }
+    phone.setSelectionRange(pos, pos);
+  });
+  form.addEventListener('reset', () => { local = ''; });
   const phoneError = p => {
-    const digits = p.replace(/\D/g, '').length;
-    if (!/^\+?[\d\s\-()]*$/.test(p)) return 'Только цифры, например +996 700 123 456';
-    if (digits < 9) return 'Нужен номер, минимум 9 цифр';
-    if (digits > 15 || p.length > 20) return 'Слишком длинный номер';
-    return '';
+    if (/^\+996 \d{3} \d{3} \d{3}$/.test(p)) return '';
+    if (p.replace(/\D/g, '') === '996') return 'Введите номер после +996';
+    return 'Номер должен начинаться с +996, дальше 9 цифр';
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
