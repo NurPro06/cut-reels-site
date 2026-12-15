@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CUT — монтаж Reels и Shorts на заказ</title>
-<meta name="description" content="Монтаж вертикальных видео для Reels, TikTok и Shorts: динамичные субтитры, зумы, звук и инфографика. Пишите в WhatsApp.">
+<title>CUT — демо-проект сайта для бизнеса</title>
+<meta name="description" content="Демо-проект: пример сайта с ценами, вопросами и формой заявки. Нужен такой сайт для вашего бизнеса? Напишите в WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CUT — демо-проект сайта для бизнеса">
+<meta property="og:description" content="Демо-проект: пример сайта с ценами, вопросами и формой заявки. Нужен такой сайт для вашего бизнеса? Напишите в WhatsApp.">
+<meta property="og:url" content="https://cut-reels-site.vercel.app/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0708'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ef3b5d'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b0708">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +21,7 @@
     --accent:#ef3b5d; --accent2:#ff5c7a; --wine:#7a1830; --wa:#25d366; --max:1160px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:60px}
   body{font-family:Manrope,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -57,6 +63,12 @@
   .nav .btn .ic{width:34px;height:34px}
 
   /* hero */
+  .burger{display:none;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;place-items:center}
+  .burger svg{width:22px;height:22px}
+  .burger .x,.burger[aria-expanded="true"] .m{display:none}
+  .burger[aria-expanded="true"] .x{display:block}
+  .demo{background:var(--wine);color:#fff;text-align:center;font-size:14px;font-weight:500;line-height:1.4;padding:9px 16px}
+  .demo a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .hero{padding:80px 0 0;overflow:hidden;isolation:isolate}
   .hero::before{content:"";position:absolute;z-index:-1;inset:-20% -10% 30%;background:radial-gradient(60% 55% at 45% 30%,rgba(160,28,58,.55),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(239,59,93,.18),transparent 70%);pointer-events:none}
   .hero .waves{position:absolute;z-index:-1;left:0;right:0;top:40px;width:100%;height:520px;opacity:.5;pointer-events:none}
@@ -105,8 +117,8 @@
 
   /* бегущая строка */
   .timeline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
-  .track{display:flex;gap:40px;white-space:nowrap;animation:marq 30s linear infinite;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:var(--muted)}
-  .track span::after{content:"";display:inline-block;width:8px;height:8px;margin-left:40px;vertical-align:middle;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  .track{display:flex;width:max-content;white-space:nowrap;animation:marq 30s linear infinite;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:var(--muted)}
+  .track span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 40px;vertical-align:middle;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
   .timeline:hover .track{animation-play-state:paused}
   @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -205,9 +217,8 @@
   .lead-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:32px;border-radius:24px;background:rgba(40,26,30,.65);border:1px solid var(--line);backdrop-filter:blur(8px)}
   .lead-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .lead-form .full{grid-column:1/-1}
-  .lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s}
-  .lead-form select option{background:#1d1316}
-  .lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.08)}
+  .lead-form input,.lead-form textarea{font:inherit;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s}
+  .lead-form input:focus,.lead-form textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.08)}
   .lead-form [aria-invalid="true"]{border-color:#f87171}
   .lead-form .err-t{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#f87171}
   .lead-form textarea{min-height:100px;resize:vertical}
@@ -250,7 +261,14 @@
     .svc-row>div:last-child{grid-column:2}
     .reels,.steps{grid-template-columns:1fr 1fr}
     .ba,.prices{grid-template-columns:1fr}
-    .nav ul{display:none}
+    .nav{gap:10px}
+    .nav .btn{margin-left:auto}
+    .burger{display:grid}
+    .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 24px 16px;background:var(--bg2);border-bottom:1px solid var(--line);max-height:calc(100vh - 150px);overflow-y:auto}
+    .nav ul.open{display:flex}
+    .nav ul a{display:block;padding:14px 0}
+    .float{transition:opacity .2s,visibility .2s}
+    .float.hide{opacity:0;visibility:hidden}
     section{padding:80px 0}
     .strip{margin-top:56px}
     .hero h1 .stk-red{display:none}
@@ -258,11 +276,14 @@
   }
   @media (max-width:560px){
     .wrap{padding:0 18px}
+    html{scroll-padding-top:90px}
     .hero{padding:50px 0 0}
     .hero h1{font-size:clamp(28px,9vw,44px)}
     .hero h1 .stk{width:48px;height:48px;border-radius:14px}
     .hero h1 .stk svg{width:24px;height:24px}
     .hero h1 .stk-dark{top:-62px;right:0}
+    .nav .btn{padding:6px 18px;font-size:13px;min-height:46px}
+    .nav .btn .ic{display:none}
     .kicker{font-size:11px;letter-spacing:.1em}
     .hero .btn,.lead-form .btn,.final .btn{width:100%;justify-content:space-between}
     .btn-ghost{width:100%}
@@ -288,20 +309,25 @@
     footer{padding-bottom:90px}
   }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <header>
+  <div class="demo">Демо-проект: услуги монтажа не оказываются. <a href="#zayavka">Нужен такой сайт? Напишите</a></div>
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="CUT — на главную"><i></i>CUT</a>
-    <ul>
+    <ul id="menu">
       <li><a href="#services">Услуги</a></li>
       <li><a href="#works">Форматы</a></li>
       <li><a href="#how">Как работаем</a></li>
       <li><a href="#prices">Цены</a></li>
       <li><a href="#zayavka">Контакты</a></li>
     </ul>
-    <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Заказать <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
+    <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">Хочу такой сайт <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="m" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
 </header>
 
@@ -321,8 +347,8 @@
           <span class="stk stk-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
         </h1>
         <div class="actions">
-          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">
-            Обсудить ролик
+          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">
+            Хочу такой сайт
             <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg></span>
           </a>
           <a class="btn btn-ghost" href="#before-after">Что меняет монтаж</a>
@@ -436,7 +462,7 @@
           <div class="sum">от 1 000 сом</div>
           <p class="per">1 ролик</p>
           <ul><li>Монтаж до 60 секунд</li><li>Субтитры по словам</li><li>Музыка и звуки</li></ul>
-          <a class="btn btn-ghost" href="https://wa.me/996508081889?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%A1%D1%82%D0%B0%D1%80%D1%82%C2%BB" target="_blank" rel="noopener">Выбрать</a>
+          <a class="btn btn-ghost" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">Хочу такой сайт</a>
         </div>
         <div class="price hit reveal">
           <span class="badge">Популярный</span>
@@ -444,14 +470,14 @@
           <div class="sum">от 4 500 сом</div>
           <p class="per">5 роликов • 900 сом за ролик</p>
           <ul><li>Всё из пакета «Старт»</li><li>Зумы и инфографика</li><li>Единый стиль для серии</li></ul>
-          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F%C2%BB" target="_blank" rel="noopener">Выбрать <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
+          <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">Хочу такой сайт <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
         </div>
         <div class="price reveal">
           <h3>Контент-месяц</h3>
           <div class="sum">от 8 000 сом</div>
           <p class="per">10 роликов • 800 сом за ролик</p>
           <ul><li>Всё из «Контент-недели»</li><li>Обложки для Reels</li><li>Приоритет по срокам</li></ul>
-          <a class="btn btn-ghost" href="https://wa.me/996508081889?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BC%D0%B5%D1%81%D1%8F%D1%86%C2%BB" target="_blank" rel="noopener">Выбрать</a>
+          <a class="btn btn-ghost" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">Хочу такой сайт</a>
         </div>
       </div>
       <div class="pnote reveal">Финальная цена зависит от длины ролика и сложности монтажа — точную сумму назову после того, как посмотрю ваше видео.</div>
@@ -463,10 +489,10 @@
       <div class="kicker reveal">FAQ</div>
       <h2 class="disp reveal">Вопросы</h2>
       <div class="faq">
-        <details class="reveal"><summary>Сколько стоит монтаж одного ролика?</summary><p>Зависит от длины и сложности. Напишите в WhatsApp, и я назову цену под вашу задачу.</p></details>
-        <details class="reveal"><summary>Как быстро будет готово?</summary><p>Сроки обсуждаем заранее, до начала работы. Если нужно срочно, скажите об этом сразу.</p></details>
-        <details class="reveal"><summary>Что нужно от меня?</summary><p>Видео, снятое вертикально на телефон, и пара слов о том, для чего ролик. Хорошо, если снимаете при дневном свете.</p></details>
+        <details class="reveal"><summary>Сколько стоит такой сайт?</summary><p>Зависит от количества разделов и задач. Напишите в WhatsApp, и обсудим цену под ваш сайт.</p></details>
+        <details class="reveal"><summary>Что нужно от меня?</summary><p>Рассказ о вашем бизнесе, список услуг или товаров, фотографии, логотип, если он есть, и контакты для заявок.</p></details>
         <details class="reveal"><summary>Можно ли вносить правки?</summary><p>Да, правки входят в работу. Количество обсудим до старта.</p></details>
+        <details class="reveal"><summary>Куда приходят заявки с сайта?</summary><p>В WhatsApp: посетитель заполняет форму, и открывается чат с готовым сообщением.</p></details>
       </div>
     </div>
   </section>
@@ -475,8 +501,8 @@
     <div class="wrap form-grid">
       <div>
         <div class="kicker reveal">Заявка</div>
-        <h2 class="disp reveal">Есть видео для монтажа?</h2>
-        <p class="lead reveal">Заполните форму — я свяжусь с вами в WhatsApp и назову цену.</p>
+        <h2 class="disp reveal">Нужен сайт для бизнеса?</h2>
+        <p class="lead reveal">Заполните форму — я свяжусь с вами в WhatsApp, и мы обсудим ваш сайт.</p>
         <ul class="contact-list reveal">
           <li><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg></span><div><small>WhatsApp</small><a href="https://wa.me/996508081889" target="_blank" rel="noopener">+996 508 081 889</a></div></li>
           <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Город</small>Бишкек, работаю удалённо</div></li>
@@ -491,19 +517,8 @@
           <input name="phone" required maxlength="30" type="tel" autocomplete="tel" placeholder="+996 ___ ___ ___" aria-describedby="err-phone">
           <span class="err-t" id="err-phone"></span>
         </label>
-        <label>Сколько роликов нужно
-          <select name="reels_count">
-            <option value="1">1 ролик</option>
-            <option value="5">5 роликов (Контент-неделя)</option>
-            <option value="10">10 роликов (Контент-месяц)</option>
-            <option value="other">Пока не знаю</option>
-          </select>
-        </label>
-        <label>Ссылка на видео (если есть)
-          <input name="video_link" maxlength="300" placeholder="Google Диск, Telegram и т. п.">
-        </label>
         <label class="full">Комментарий
-          <textarea name="comment" maxlength="1000" placeholder="Для чего ролик, какие пожелания по стилю"></textarea>
+          <textarea name="comment" maxlength="1000" placeholder="Чем занимается ваш бизнес и что должно быть на сайте"></textarea>
         </label>
         <button class="btn btn-main" type="submit">Отправить заявку <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></button>
         <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
@@ -515,9 +530,9 @@
     <div class="wrap">
       <div class="box reveal">
         <div class="kicker" style="justify-content:center">Готовы начать?</div>
-        <h2 class="disp">Пришлите видео — сделаю из него Reels</h2>
-        <p>Напишите в WhatsApp: обсудим задачу и сроки.</p>
-        <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener">Написать в WhatsApp <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
+        <h2 class="disp">Расскажите о бизнесе — сделаю вам сайт</h2>
+        <p>Напишите в WhatsApp: обсудим, что должно быть на сайте, и сроки.</p>
+        <a class="btn btn-main" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">Написать в WhatsApp <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -534,13 +549,26 @@
   </div>
 </footer>
 
-<a class="float" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20Reels" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+<a class="float" href="https://wa.me/996508081889?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20CUT%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
   <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
 </a>
 
 <script>
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Меню на телефоне
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
+  const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('header')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+
+  // Пока на экране форма, плавающая кнопка WhatsApp не закрывает её на телефоне
+  new IntersectionObserver(es => document.querySelector('.float').classList.toggle('hide', es[0].isIntersecting))
+    .observe(document.getElementById('leadForm'));
 
   // Живые субтитры в центральном кадре: слова сменяются, как в настоящем Reels
   const word = document.getElementById('subWord');
@@ -562,11 +590,19 @@
   const form = document.getElementById('leadForm');
   const msg = document.getElementById('formMsg');
   const getCookie = n => (document.cookie.split('; ').find(c => c.startsWith(n + '=')) || '').split('=')[1] || '';
+  const phoneError = p => {
+    const digits = p.replace(/\D/g, '').length;
+    if (!/^\+?[\d\s\-()]*$/.test(p)) return 'Только цифры, например +996 700 123 456';
+    if (digits < 9) return 'Нужен номер, минимум 9 цифр';
+    if (digits > 15 || p.length > 20) return 'Слишком длинный номер';
+    return '';
+  };
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (form.querySelector('button').disabled) return;
     const data = Object.fromEntries(new FormData(form));
     const checks = { name: data.name.trim() ? '' : 'Напишите, как к вам обращаться',
-                     phone: data.phone.replace(/\D/g, '').length >= 9 ? '' : 'Нужен номер, минимум 9 цифр' };
+                     phone: phoneError(data.phone.trim()) };
     let first = null;
     for (const [k, t] of Object.entries(checks)) {
       const el = form.elements[k];
@@ -578,11 +614,9 @@
     const btn = form.querySelector('button');
     // На статичном хостинге (GitHub Pages, Vercel) бэкенда нет — отправляем заявку сообщением в WhatsApp
     if (/(github\.io|vercel\.app)$/.test(location.hostname)) {
-      const counts = { '1': '1 ролик', '5': '5 роликов', '10': '10 роликов', other: 'пока не знаю' };
-      const text = ['Заявка с сайта CUT', 'Имя: ' + data.name.trim(), 'Телефон: ' + data.phone.trim(),
-        'Роликов: ' + (counts[data.reels_count] || data.reels_count),
-        data.video_link.trim() && 'Видео: ' + data.video_link.trim(),
+      const text = ['Заявка на сайт (из демо-проекта CUT)', 'Имя: ' + data.name.trim(), 'Телефон: ' + data.phone.trim(),
         data.comment.trim() && 'Комментарий: ' + data.comment.trim()].filter(Boolean).join('\n');
+      btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 3000); // второе нажатие не откроет ещё один чат
       window.open('https://wa.me/996508081889?text=' + encodeURIComponent(text), '_blank', 'noopener');
       msg.className = 'form-msg ok'; msg.textContent = 'Открываю WhatsApp — нажмите «Отправить» в чате, и заявка придёт мне.';
       return;
@@ -599,7 +633,9 @@
       form.reset();
       msg.className = 'form-msg ok'; msg.textContent = 'Заявка отправлена! Напишу вам в WhatsApp в ближайшее время.';
     } catch (err) {
-      msg.className = 'form-msg err'; msg.textContent = 'Не получилось отправить: ' + err.message + '. Напишите в WhatsApp.';
+      // TypeError — нет связи с сервером, браузер пишет о ней по-английски
+      const why = err instanceof TypeError ? 'нет связи с сервером' : err.message;
+      msg.className = 'form-msg err'; msg.textContent = 'Не получилось отправить: ' + why + '. Напишите в WhatsApp.';
     } finally { btn.disabled = false; }
   });
 </script>

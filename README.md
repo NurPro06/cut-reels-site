@@ -1,7 +1,7 @@
 # CUT — landing page for a Reels & Shorts video editor
 
-A landing page for a video editor from Bishkek who edits vertical videos for Reels, TikTok and YouTube Shorts.
-Visitors see the services and prices and leave a request; the request is saved to a database and arrives in Telegram right away.
+**Demo project:** a sample landing page for a video editor (Reels, TikTok, YouTube Shorts). No editing services are offered.
+Visitors who want a similar website leave a request; the request is saved to a database and arrives in Telegram right away.
 
 **Live:** https://cut-reels-site.vercel.app
 

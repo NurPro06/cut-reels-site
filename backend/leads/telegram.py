@@ -34,8 +34,9 @@ def format_lead(lead):
         "",
         f"👤 <b>Имя:</b> {e(lead.name)}",
         f"📞 <b>Телефон:</b> {e(lead.phone)}",
-        f"🎞 <b>Роликов:</b> {e(lead.get_reels_count_display())}",
     ]
+    if lead.reels_count != "other":
+        lines.append(f"🎞 <b>Роликов:</b> {e(lead.get_reels_count_display())}")
     if lead.video_link:
         lines.append(f"🔗 <b>Видео:</b> {e(lead.video_link)}")
     if lead.comment:
